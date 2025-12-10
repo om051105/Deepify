@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Deepify – Your Top Artists</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1 class="logo">Deepify</h1>
+    <p id="status" class="status">Analyzing your deep music layers…</p>
+
+    <div id="iceberg" class="iceberg" style="display:none;"></div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get("code");
+
+    const statusEl = document.getElementById("status");
+    const icebergEl = document.getElementById("iceberg");
+
+    if (!code) {
+      statusEl.textContent = "No authorization code returned from Spotify.";
+    } else {
+      // Call Netlify backend to exchange code for access token
+      fetch("https://YOUR_NETLIFY_SITE.netlify.app/.netlify/functions/token", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code })
+      })
+        .then(res => res.json())
+        .then(async data => {
+          if (!data.access_token) {
+            console.error(data);
+            statusEl.textContent = "Could not get access token. Check console.";
+            return;
+          }
+
+          statusEl.textContent = "Fetching your top artists…";
+
+          const response = await fetch(
+            "https://api.spotify.com/v1/me/top/artists?limit=20&time_range=medium_term",
+            { headers: { Authorization: `Bearer ${data.access_token}` } }
+          );
+
+          const json = await response.json();
+
+          if (!json.items || !json.items.length) {
+            statusEl.textContent = "No top artists found for this account.";
+            return;
+          }
+
+          statusEl.textContent = "Your Deepify iceberg:";
+
+          // Build simple 4-layer iceberg from 20 artists
+          const layersConf = [
+            { label: "Surface layer (1–5)", from: 0, to: 5 },
+            { label: "Shallow layer (6–10)", from: 5, to: 10 },
+            { label: "Deep layer (11–15)", from: 10, to: 15 },
+            { label: "Abyss layer (16–20)", from: 15, to: 20 }
+          ];
+
+          icebergEl.innerHTML = "";
+          icebergEl.style.display = "block";
+
+          layersConf.forEach(layer => {
+            const slice = json.items.slice(layer.from, layer.to);
+            if (!slice.length) return;
+
+            const div = document.createElement("div");
+            div.className = "layer";
+
+            const title = document.createElement("div");
+            title.className = "layer-title";
+            title.textContent = layer.label;
+            div.appendChild(title);
+
+            const ul = document.createElement("ul");
+            slice.forEach((artist, idx) => {
+              const li = document.createElement("li");
+              li.textContent = `${layer.from + idx + 1}. ${artist.name}`;
+              ul.appendChild(li);
+            });
+
+            div.appendChild(ul);
+            icebergEl.appendChild(div);
+          });
+        })
+        .catch(err => {
+          console.error(err);
+          statusEl.textContent = "Error talking to Deepify server.";
+        });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: #fff;
+  background: radial-gradient(circle at top, #1db954 0, #000 55%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  background: rgba(0, 0, 0, 0.75);
+  border-radius: 20px;
+  padding: 40px 30px;
+  max-width: 500px;
+  width: 90%;
+  text-align: center;
+}
+
+.logo {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.tagline {
+  margin-bottom: 30px;
+  font-size: 0.95rem;
+  color: #d0d0d0;
+}
+
+.spotify-btn {
+  padding: 14px 30px;
+  border-radius: 999px;
+  border: none;
+  background-color: #1db954;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.spotify-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.note {
+  margin-top: 20px;
+  font-size: 0.8rem;
+  color: #bbbbbb;
+}
+
+/* callback page styles */
+
+.status {
+  margin-bottom: 20px;
+}
+
+.iceberg {
+  margin-top: 20px;
+  text-align: left;
+}
+
+.layer {
+  margin-bottom: 16px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.layer-title {
+  font-weight: bold;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+  color: #8fe3a3;
+}
+
+.layer ul {
+  list-style: none;
+  padding-left: 16px;
+  margin: 0;
+}
+
+.layer li {
+  font-size: 0.85rem;
+  margin: 2px 0;
+}
